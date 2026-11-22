@@ -1,10 +1,10 @@
 ---
-title: 'Recognition and Transparency'
+title: 'Recognitions and Transparency'
 description: 'Awards, media appearances, who leads Tocando em Frente and the association’s official data — all in one place for anyone getting to know the project.'
 
 hero:
-  kicker: '04 · Recognition and Transparency'
-  title: 'Recognition & Transparency'
+  kicker: '04 · Recognitions and Transparency'
+  title: 'Recognitions & Transparency'
   subtitulo: 'Track record and media'
   contexto: 'Awards, media appearances and official data that show the track record, the impact and the work of Tocando em Frente.'
 

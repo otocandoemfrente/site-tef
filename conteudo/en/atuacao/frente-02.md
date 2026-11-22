@@ -1,17 +1,17 @@
 ---
 titulo: 'Regional Directors'
 pergunta: 'How do we reach schools?'
-tagline: 'We train young people from inland Brazil to bring the Journey to schools in their own region and turn knowledge into impact in their territories.'
+tagline: 'We train young people from rural and underserved communities in Brazil to bring the Journey to schools in their own region and turn knowledge into impact in their territories.'
 onde: 'Territories where TEF operates'
 desde: 2021
-quemParticipa: 'Young people from inland Brazil selected nationwide'
+quemParticipa: 'Young people from rural and underserved communities selected nationwide'
 parceiros: 'Public schools, local teams and other volunteers'
 drAtivos: '19'
 
 processo:
   etapa1:
     titulo: 'Regional Directors'
-    texto: 'Young people from inland Brazil apply to the national selection, held twice a year. Those selected go through a rigorous evaluation and act as local role models, not as outside visitors.'
+    texto: 'Young people from rural and underserved communities apply to the national selection, held twice a year. Those selected go through a rigorous evaluation and act as local role models, not as outside visitors.'
     fotoLabel: 'Selection of new Regional Directors'
   etapa2:
     titulo: '3-month training'

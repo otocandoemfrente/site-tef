@@ -11,7 +11,7 @@ abertura: 'Por jovens, para jovens. Veja como um jovem entra na nossa rede, se f
 
 sustentacao:
   kicker: 'Como isso se sustenta'
-  numeroVoluntarios: '363'
+  numeroVoluntarios: '396'
   numeroVoluntariosLabel: 'voluntários já passaram pelo Tocando em Frente'
   texto1: 'O Tocando em Frente é construído por uma rede de jovens voluntários que atua em diferentes áreas da organização, como pedagógico, operações, comunicação, financeiro e gestão. Os Diretores Regionais também são voluntários, mas recebem uma formação específica para levar a Jornada presencialmente às escolas.'
   texto2: 'Além da formação pedagógica, os DRs mobilizam seus territórios: constroem parcerias com escolas, apoiam os processos necessários para viabilizar a atuação, aplicam as atividades e acompanham os resultados. É uma modalidade de voluntariado com mais responsabilidade de liderança e atuação na ponta, permitindo que esses jovens acompanhem diretamente o impacto gerado pela Jornada.'

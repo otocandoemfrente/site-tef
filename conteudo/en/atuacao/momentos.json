@@ -3,7 +3,7 @@
     {
       "id": "selecao",
       "nome": "Selection",
-      "texto": "Twice a year, young people from the interior of the whole country take part in the national selection. Those who get in become role models in their own city.",
+      "texto": "Twice a year, young people from rural and underserved communities across the country take part in the national selection. Those who get in become role models in their own city.",
       "textoCurto": "Selection of young leaders across the whole country."
     },
     {
@@ -15,13 +15,13 @@
     {
       "id": "sala-de-aula",
       "nome": "Classroom",
-      "texto": "Each Regional Director brings the Journey to a public school in their region and follows the same class for 6 months.",
+      "texto": "Each Regional Director brings the Journey to a public school in their region and follows the same student cohort for 6 months.",
       "textoCurto": "The trained Regional Director runs the activities at the school."
     },
     {
       "id": "impacto-medido",
       "nome": "Measured impact",
-      "texto": "We measure each class before and after the Journey. Each school receives a results report, and the Journey gets an improvement plan for the next cycle.",
+      "texto": "We measure each student cohort before and after the Journey. Each school receives a results report, and the Journey gets an improvement plan for the next cycle.",
       "textoCurto": "We run impact assessments before and after the Journey, and the school receives a final report."
     },
     {

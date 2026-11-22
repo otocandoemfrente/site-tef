@@ -21,7 +21,7 @@ export const navItems: NavItem[] = [
   { key: 'home', labelPt: 'Home', labelEn: 'Home', hrefPt: withBase('/'), hrefEn: withBase('/en/') },
   { key: 'atuacao', labelPt: 'Atuação', labelEn: 'Our Work', hrefPt: withBase('/atuacao/'), hrefEn: withBase('/en/atuacao/') },
   { key: 'jornada', labelPt: 'Jornada', labelEn: 'Learning Journey', hrefPt: withBase('/jornada/'), hrefEn: withBase('/en/jornada/') },
-  { key: 'reconhecimentos', labelPt: 'Reconhecimentos', labelEn: 'Recognition', hrefPt: withBase('/reconhecimentos/'), hrefEn: withBase('/en/reconhecimentos/') },
+  { key: 'reconhecimentos', labelPt: 'Reconhecimentos', labelEn: 'Recognitions', hrefPt: withBase('/reconhecimentos/'), hrefEn: withBase('/en/reconhecimentos/') },
   { key: 'faca-parte', labelPt: 'Contato', labelEn: 'Get Involved', hrefPt: withBase('/faca-parte/'), hrefEn: withBase('/en/faca-parte/') },
 ];
 

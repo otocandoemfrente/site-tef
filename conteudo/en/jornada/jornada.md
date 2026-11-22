@@ -135,7 +135,7 @@ antesDepois:
 funciona:
   kicker: 'How we know it works'
   principalLabel: 'Main indicator'
-  principal: 'Fewer students with chronic absenteeism, that is, missing 10% or more of classes.'
+  principal: 'Improved student attendance, that is, measured by the reduction in the number of students missing 10% or more of school days.'
   tambemLabel: 'We also measure'
   tambem:
     - nome: 'Repertoire'
@@ -172,7 +172,7 @@ funciona:
       texto: 'Extracurricular activities and civic engagement: enrollment, attendance or creation of activities.'
     - quando: 'Comparable period'
       texto: 'School attendance and performance, using school records, with authorization and protected data.'
-  metodologia: 'We compare before and after with mind maps, the Dream Notebook and the Mini Planner, and compare the attendance of participating classes with that of a comparison group from the same school. Students with at least 7 of the first 8 sessions are included in the analysis. Medium-term results are a contribution of the project, not an isolated cause.'
+  metodologia: 'We compare before and after with mind maps, the Dream Notebook and the Mini Planner, and compare the attendance of participating student cohorts with that of a comparison group from the same school. Students with at least 7 of the first 8 sessions are included in the analysis. Medium-term results are a contribution of the project, not an isolated cause.'
 
 teoriaMudancaIntro: 'Want to see the full model? Explore the Theory of Change that underpins the Journey.'
 ---

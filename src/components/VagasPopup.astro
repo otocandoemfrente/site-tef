@@ -1,0 +1,209 @@
+---
+import { Image } from 'astro:assets';
+import popup from '../assets/images/popup-vagas-abertas.webp';
+
+/*
+  Pop-up de "Vagas abertas" — entra em fade-in logo que o site abre (só na versão em português: a arte é em
+  português). A imagem (popup-vagas-abertas.webp, 2400×1200) já traz desenhados o título, o "X" e o botão
+  "Quero me inscrever"; por isso o X e o botão são áreas clicáveis TRANSPARENTES posicionadas por cima do
+  desenho (em % da própria imagem, então acompanham em qualquer tamanho de tela). Se a arte mudar de
+  layout, ajustar as duas posições (.vagas__x e .vagas__cta) abaixo.
+
+  - Fecha: no X, clicando fora da imagem ou com Esc. Depois de fechado, não volta na mesma sessão do navegador.
+  - Some sozinho depois de `data-ate` (o último dia de inscrição que está na própria arte: 07/12).
+  - Sem JS fica escondido (atributo hidden) — nunca bloqueia a página.
+*/
+const FORMULARIO = 'https://tally.so/r/BzlB6e';
+---
+
+<div
+  class="vagas"
+  data-vagas
+  data-ate="2026-12-08T03:00:00Z"
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-label="Vagas abertas: inscrições até 07/12"
+>
+  <div class="vagas__box">
+    <Image
+      src={popup}
+      alt="Vagas abertas. Para jovens de 13 a 25 anos, de qualquer lugar do Brasil. Inscrições até 07/12."
+      class="vagas__img"
+      widths={[640, 960, 1280, 1600, 2000]}
+      sizes="(min-width: 1024px) 64rem, 94vw"
+      loading="lazy"
+      decoding="async"
+      data-vagas-img
+    />
+    <button type="button" class="vagas__x" data-vagas-fechar aria-label="Fechar"></button>
+    <a class="vagas__cta" href={FORMULARIO} target="_blank" rel="noopener noreferrer" data-vagas-cta>
+      <span class="visually-hidden">Quero me inscrever (abre o formulário de inscrição)</span>
+    </a>
+  </div>
+</div>
+
+<style>
+  .vagas {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    background: rgba(8, 20, 30, 0.62);
+    opacity: 0;
+    transition: opacity 0.55s ease;
+  }
+
+  /* display:flex acima venceria o atributo `hidden`; sem isto o pop-up apareceria sem JS. */
+  .vagas[hidden] {
+    display: none;
+  }
+
+  .vagas.is-open {
+    opacity: 1;
+  }
+
+  /* A imagem é 2:1 — encolhe pela altura da tela pra nunca passar dela. */
+  .vagas__box {
+    position: relative;
+    width: min(100%, 64rem, calc((100dvh - 1rem) * 2));
+    aspect-ratio: 2 / 1;
+    transform: translateY(0.75rem);
+    transition: transform 0.55s ease;
+  }
+
+  .vagas.is-open .vagas__box {
+    transform: translateY(0);
+  }
+
+  .vagas__img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /*
+    Áreas clicáveis sobre o desenho. Centro e tamanho em % da imagem; no celular o tamanho mínimo garante
+    um alvo de toque de pelo menos 44px (por isso `max()` e o translate que mantém o centro).
+  */
+  .vagas__x,
+  .vagas__cta {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: block;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .vagas__x {
+    left: 96.25%;
+    top: 7.5%;
+    width: max(3.5%, 2.75rem);
+    height: max(7%, 2.75rem);
+  }
+
+  .vagas__cta {
+    left: 16.6%;
+    top: 86.05%;
+    width: max(24%, 7.5rem);
+    height: max(10.5%, 2.75rem);
+  }
+
+  .vagas__x:focus-visible,
+  .vagas__cta:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vagas,
+    .vagas__box {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-vagas]');
+
+  if (root) {
+    const KEY = 'tef-vagas-popup-visto';
+    const box = root.querySelector<HTMLElement>('.vagas__box')!;
+    const img = root.querySelector<HTMLImageElement>('[data-vagas-img]')!;
+    const botaoX = root.querySelector<HTMLButtonElement>('[data-vagas-fechar]')!;
+    const cta = root.querySelector<HTMLAnchorElement>('[data-vagas-cta]')!;
+
+    let jaVisto = false;
+    try {
+      jaVisto = sessionStorage.getItem(KEY) === '1';
+    } catch {
+      /* sem storage (modo privado etc.): mostra a cada carregamento, sem erro */
+    }
+    const expirou = Date.now() >= Date.parse(root.dataset.ate ?? '');
+    let abertoEm: HTMLElement | null = null;
+
+    const marcarVisto = () => {
+      try {
+        sessionStorage.setItem(KEY, '1');
+      } catch {
+        /* ignora */
+      }
+    };
+
+    const fechar = () => {
+      if (root.hidden || !root.classList.contains('is-open')) return;
+      root.classList.remove('is-open');
+      document.documentElement.style.overflow = '';
+      document.removeEventListener('keydown', teclado);
+      marcarVisto();
+      // espera o fade-out (0,55s) antes de tirar do layout
+      window.setTimeout(() => {
+        root.hidden = true;
+        abertoEm?.focus?.();
+      }, 560);
+    };
+
+    // Esc fecha; Tab fica preso entre o X e o botão enquanto o pop-up está aberto.
+    function teclado(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        fechar();
+      } else if (e.key === 'Tab') {
+        const foco = [botaoX, cta];
+        const i = foco.indexOf(document.activeElement as HTMLElement);
+        e.preventDefault();
+        foco[(i + (e.shiftKey ? -1 : 1) + foco.length) % foco.length].focus();
+      }
+    }
+
+    const abrir = async () => {
+      // A imagem é lazy: só baixa agora, se for mesmo mostrar (quem já viu nesta sessão nunca baixa).
+      img.loading = 'eager';
+      await Promise.race([img.decode().catch(() => {}), new Promise((r) => window.setTimeout(r, 3000))]);
+      abertoEm = document.activeElement as HTMLElement | null;
+      root.hidden = false;
+      void root.offsetWidth; // força o reflow pra o fade-in começar do 0
+      root.classList.add('is-open');
+      document.documentElement.style.overflow = 'hidden';
+      document.addEventListener('keydown', teclado);
+      botaoX.focus({ preventScroll: true });
+    };
+
+    botaoX.addEventListener('click', fechar);
+    // clicar fora da imagem (no fundo escuro) fecha
+    root.addEventListener('click', (e) => {
+      if (!box.contains(e.target as Node)) fechar();
+    });
+    // abrir o formulário também conta como "já viu" (a página do formulário abre em outra aba)
+    cta.addEventListener('click', marcarVisto);
+
+    if (!jaVisto && !expirou) {
+      window.setTimeout(abrir, 450);
+    }
+  }
+</script>

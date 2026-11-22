@@ -61,7 +61,7 @@ story:
   portraitAlt: 'Portrait of Kauan'
 
 reconhecimentosPreview:
-  kicker: '04 · Recognition'
+  kicker: '04 · Recognitions'
   title: 'Tocando em Frente’s work has already gone far.'
   titleHighlight: 'far'
   lede: 'From classrooms to national and international stages, we have been recognized by organizations that believe in the power of education and social transformation.'
