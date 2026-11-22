@@ -9,6 +9,8 @@ import popup from '../assets/images/popup-vagas-abertas.webp';
   desenho (em % da própria imagem, então acompanham em qualquer tamanho de tela). Se a arte mudar de
   layout, ajustar as duas posições (.vagas__x e .vagas__cta) abaixo.
 
+  - Celular (< 720px): sem a imagem — só as escritas e o botão, em HTML (`.vagas__card`), com o mesmo texto da arte.
+    A imagem nem é baixada nessa largura.
   - Fecha: no X, clicando fora da imagem ou com Esc. Depois de fechado, não volta na mesma sessão do navegador.
   - Some sozinho depois de `data-ate` (o último dia de inscrição que está na própria arte: 07/12).
   - Sem JS fica escondido (atributo hidden) — nunca bloqueia a página.
@@ -26,19 +28,36 @@ const FORMULARIO = 'https://tally.so/r/BzlB6e';
   aria-label="Vagas abertas: inscrições até 07/12"
 >
   <div class="vagas__box">
-    <Image
-      src={popup}
-      alt="Vagas abertas. Para jovens de 13 a 25 anos, de qualquer lugar do Brasil. Inscrições até 07/12."
-      class="vagas__img"
-      widths={[640, 960, 1280, 1600, 2000]}
-      sizes="(min-width: 1024px) 64rem, 94vw"
-      loading="lazy"
-      decoding="async"
-      data-vagas-img
-    />
+    {/* Dentro de <template>: a imagem só vira <img> (e só baixa) quando o pop-up for mesmo mostrado em tela larga. */}
+    <template data-vagas-img-template>
+      <Image
+        src={popup}
+        alt="Vagas abertas. Para jovens de 13 a 25 anos, de qualquer lugar do Brasil. Inscrições até 07/12."
+        class="vagas__img"
+        widths={[640, 960, 1280, 1600, 2000]}
+        sizes="(min-width: 1024px) 64rem, 94vw"
+        loading="eager"
+        decoding="async"
+      />
+    </template>
     <button type="button" class="vagas__x" data-vagas-fechar aria-label="Fechar"></button>
     <a class="vagas__cta" href={FORMULARIO} target="_blank" rel="noopener noreferrer" data-vagas-cta>
       <span class="visually-hidden">Quero me inscrever (abre o formulário de inscrição)</span>
+    </a>
+  </div>
+
+  <div class="vagas__card">
+    <button type="button" class="vagas__card-x" data-vagas-fechar aria-label="Fechar">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+        <path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+      </svg>
+    </button>
+    <p class="vagas__titulo">Vagas <em>abertas</em></p>
+    <p class="vagas__texto">Para jovens de <strong>13 a 25 anos</strong>, de qualquer lugar do Brasil.</p>
+    <p class="vagas__prazo">Inscrições até 07/12</p>
+    <a class="vagas__botao" href={FORMULARIO} target="_blank" rel="noopener noreferrer" data-vagas-cta>
+      <span>Quero me inscrever</span>
+      <span class="vagas__seta" aria-hidden="true">→</span>
     </a>
   </div>
 </div>
@@ -121,9 +140,116 @@ const FORMULARIO = 'https://tally.so/r/BzlB6e';
     outline-offset: 2px;
   }
 
+  /* ===== celular: sem imagem, só as escritas e o botão ===== */
+  .vagas__card {
+    display: none;
+  }
+
+  @media (max-width: 719px) {
+    .vagas__box {
+      display: none;
+    }
+
+    .vagas__card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+      width: min(100%, 26rem);
+      max-height: calc(100dvh - 1rem);
+      overflow-y: auto;
+      padding: 3.75rem 1.5rem 1.5rem;
+      background: var(--color-bg);
+      color: var(--color-primary-dark);
+      transform: translateY(0.75rem);
+      transition: transform 0.55s ease;
+    }
+
+    .vagas.is-open .vagas__card {
+      transform: translateY(0);
+    }
+  }
+
+  .vagas__card-x {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    background: transparent;
+    color: var(--color-primary-dark);
+    border: 1px solid currentColor;
+    cursor: pointer;
+  }
+
+  .vagas__card-x:focus-visible,
+  .vagas__botao:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* Título em serifa (o da arte é serifado) — só pilha de fontes do sistema, nenhuma fonte nova a baixar. */
+  .vagas__titulo {
+    margin: 0;
+    font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+    font-size: clamp(3rem, 17vw, 4rem);
+    font-weight: 400;
+    line-height: 0.95;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+
+  .vagas__titulo em {
+    display: block;
+    font-style: italic;
+  }
+
+  .vagas__texto {
+    margin: 0;
+    max-width: none;
+    font-size: var(--text-body);
+    line-height: 1.5;
+  }
+
+  .vagas__prazo {
+    margin: 0.25rem 0 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .vagas__botao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 1.1rem 1.25rem;
+    background: var(--color-primary-dark);
+    color: var(--color-bg);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .vagas__seta {
+    color: var(--color-accent);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .vagas,
-    .vagas__box {
+    .vagas__box,
+    .vagas__card {
       transition: none;
     }
   }
@@ -135,9 +261,12 @@ const FORMULARIO = 'https://tally.so/r/BzlB6e';
   if (root) {
     const KEY = 'tef-vagas-popup-visto';
     const box = root.querySelector<HTMLElement>('.vagas__box')!;
-    const img = root.querySelector<HTMLImageElement>('[data-vagas-img]')!;
-    const botaoX = root.querySelector<HTMLButtonElement>('[data-vagas-fechar]')!;
-    const cta = root.querySelector<HTMLAnchorElement>('[data-vagas-cta]')!;
+    const modelo = root.querySelector<HTMLTemplateElement>('[data-vagas-img-template]')!;
+    const botoesX = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-vagas-fechar]'));
+    const ctas = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-vagas-cta]'));
+    const celular = window.matchMedia('(max-width: 719px)');
+    // só os controles do layout que está à mostra (o outro está com display:none)
+    const visiveis = () => [...botoesX, ...ctas].filter((el) => el.offsetParent !== null);
 
     let jaVisto = false;
     try {
@@ -147,6 +276,22 @@ const FORMULARIO = 'https://tally.so/r/BzlB6e';
     }
     const expirou = Date.now() >= Date.parse(root.dataset.ate ?? '');
     let abertoEm: HTMLElement | null = null;
+
+    async function garantirImagem() {
+      if (celular.matches) return;
+      let img = box.querySelector<HTMLImageElement>('.vagas__img');
+      if (!img) {
+        box.prepend(modelo.content.cloneNode(true));
+        img = box.querySelector<HTMLImageElement>('.vagas__img');
+      }
+      if (img && !img.complete) {
+        await Promise.race([img.decode().catch(() => {}), new Promise((r) => window.setTimeout(r, 3000))]);
+      }
+    }
+    // celular girado com o pop-up aberto: a tela ficou larga, então a imagem passa a ser necessária
+    celular.addEventListener('change', () => {
+      if (!root.hidden) void garantirImagem();
+    });
 
     const marcarVisto = () => {
       try {
@@ -174,7 +319,8 @@ const FORMULARIO = 'https://tally.so/r/BzlB6e';
       if (e.key === 'Escape') {
         fechar();
       } else if (e.key === 'Tab') {
-        const foco = [botaoX, cta];
+        const foco = visiveis();
+        if (!foco.length) return;
         const i = foco.indexOf(document.activeElement as HTMLElement);
         e.preventDefault();
         foco[(i + (e.shiftKey ? -1 : 1) + foco.length) % foco.length].focus();
@@ -182,25 +328,25 @@ const FORMULARIO = 'https://tally.so/r/BzlB6e';
     }
 
     const abrir = async () => {
-      // A imagem é lazy: só baixa agora, se for mesmo mostrar (quem já viu nesta sessão nunca baixa).
-      img.loading = 'eager';
-      await Promise.race([img.decode().catch(() => {}), new Promise((r) => window.setTimeout(r, 3000))]);
+      // A imagem só é criada agora, se for mesmo mostrar: quem já viu nesta sessão não baixa nada, e no celular
+      // o pop-up é só texto (a imagem nunca baixa).
+      await garantirImagem();
       abertoEm = document.activeElement as HTMLElement | null;
       root.hidden = false;
       void root.offsetWidth; // força o reflow pra o fade-in começar do 0
       root.classList.add('is-open');
       document.documentElement.style.overflow = 'hidden';
       document.addEventListener('keydown', teclado);
-      botaoX.focus({ preventScroll: true });
+      (visiveis().find((el) => el instanceof HTMLButtonElement) ?? visiveis()[0])?.focus({ preventScroll: true });
     };
 
-    botaoX.addEventListener('click', fechar);
-    // clicar fora da imagem (no fundo escuro) fecha
+    botoesX.forEach((b) => b.addEventListener('click', fechar));
+    // clicar fora da imagem/cartão (no fundo escuro) fecha
     root.addEventListener('click', (e) => {
-      if (!box.contains(e.target as Node)) fechar();
+      if (!(e.target as HTMLElement).closest('.vagas__box, .vagas__card')) fechar();
     });
     // abrir o formulário também conta como "já viu" (a página do formulário abre em outra aba)
-    cta.addEventListener('click', marcarVisto);
+    ctas.forEach((c) => c.addEventListener('click', marcarVisto));
 
     if (!jaVisto && !expirou) {
       window.setTimeout(abrir, 450);
