@@ -29,9 +29,9 @@ jornada:
     - numero: 1
       titulo: 'Play the game of life'
       texto: 'Step into a student’s story and make their choices. It is the first invitation to think about the future.'
-      proximo: 'Next step: Talent Directorates'
+      proximo: 'Next step: Talent Areas'
     - numero: 2
-      titulo: 'Meet the Talent Directorates'
+      titulo: 'Meet the Talent Areas'
       texto: 'Six fields to try out, over three acts of two months each.'
       proximo: 'Next step: Impact assessment'
     - numero: 3
@@ -46,7 +46,7 @@ acreditamos:
       verso: 'All a child needs is someone who truly believes in them, who notices their presence, their ideas and also their absence'
     - frente: 'Talent is everywhere'
       verso: 'Opportunity is not. That is why we bring into the classroom paths that many students have never seen up close'
-    - frente: 'In play, making mistakes costs nothing'
+    - frente: 'The best way to learn is to play'
       verso: 'Games and challenges create safety to try again. No child will hate school'
   baseTeorica:
     link: 'Want the theory behind it?'
@@ -104,7 +104,7 @@ jogo:
   reiniciar: 'Play again'
 
 diretorias:
-  kicker: 'The six Talent Directorates'
+  kicker: 'The six Talent Areas'
   instrucao: 'Click a Directorate to see what it develops.'
   medidaComum: 'In all six, the student’s repertoire is measured by the mind map, before and after the Journey: variety, relevance, connections and detail, scored from 0 to 3.'
 
@@ -133,9 +133,9 @@ antesDepois:
         - 'Saturday, go to the robotics club.'
 
 funciona:
-  kicker: 'How we know it works'
-  principalLabel: 'Main indicator'
-  principal: 'Improved student attendance, that is, measured by the reduction in the number of students missing 10% or more of school days.'
+  kicker: 'How We Measure Our Impact'
+  principalLabel: 'Key indicator'
+  principal: 'Improved student attendance, measured by a decrease in the percentage of students missing 10% or more of school days.'
   tambemLabel: 'We also measure'
   tambem:
     - nome: 'Repertoire'

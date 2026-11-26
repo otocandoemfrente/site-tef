@@ -55,8 +55,8 @@ atosHome:
 story:
   name: 'Kauan'
   role: 'Former student impacted by Tocando em Frente, now a Regional Director'
-  pullQuote: 'I see the sparkle in students’ eyes and I realize, in practice, the impact of believing in each one’s potential. Being a product of this project fills me with pride.'
-  quote: 'I see the sparkle in students’ eyes and I realize, in practice, the impact of believing in each one’s potential. Being a product of this project fills me with pride and gratitude.'
+  pullQuote: 'Seeing the sparkle in students’ eyes makes me realize just how powerful it is when someone believes in their potential. Having been part of this project as a student myself makes me incredibly proud.'
+  quote: 'Seeing the sparkle in students’ eyes makes me realize just how powerful it is when someone believes in their potential. Having been part of this project as a student myself makes me incredibly proud.'
   context: 'Kauan first met Tocando em Frente in 2023, when a Regional Director presented the project at his school. He took part in the Journey as a student and, the following year, became a Regional Director himself, bringing the experience to other young people.'
   portraitAlt: 'Portrait of Kauan'
 
@@ -74,7 +74,7 @@ reconhecimentosPreview:
     - nome: 'Watson Institute'
 
 ctaFinal:
-  title: 'Be someone who believes!'
+  title: 'Be an Uplifter!'
   text: 'You can take part in different ways: donate any amount via Pix (Brazil’s instant payment system), set up a recurring donation from R$ 20, or donate your time as a volunteer.'
   primaryLabel: 'Recurring donations'
   primaryHref: 'https://grifa.me/instituicao/tocando-em-frente'
