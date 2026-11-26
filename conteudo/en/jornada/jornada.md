@@ -17,14 +17,14 @@ abertura:
     - valor: 6
       label: 'months'
     - valor: 6
-      label: 'Talent Directorates'
+      label: 'Talent Areas'
     - valor: 1
       label: 'Young leader by their side'
 
 jornada:
   kicker: 'Journey in 3 steps'
   titulo: 'The Journey starts here'
-  texto: 'First, the game of life. Then, the six Talent Directorates, in three acts of two months. Finally, the impact assessment, which shows what changed. Everything in this blue band is the Journey itself; what comes before and after, on a light background, is the theory behind it.'
+  texto: 'First, the game of life. Then, the six Talent Areas, in three acts of two months. Finally, the impact assessment, which shows what changed. Everything in this blue band is the Journey itself; what comes before and after, on a light background, is the theory behind it.'
   passos:
     - numero: 1
       titulo: 'Play the game of life'
@@ -60,7 +60,7 @@ atos:
       periodo: 'months 1 and 2'
       curto: '1–2'
       pergunta: 'What exists?'
-      acontece: 'The student tries the six Talent Directorates: Arts & Journalism, Research & Olympiads, English & Exchange, Debates & UN Simulations, Programming & Robotics, and Volunteering.'
+      acontece: 'The student tries the six Talent Areas: Arts & Journalism, Research & Olympiads, English & Exchange, Debates & UN Simulations, Programming & Robotics, and Volunteering.'
       final: 'A much bigger map of possibilities.'
     - nome: 'Known'
       periodo: 'months 3 and 4'
@@ -105,7 +105,7 @@ jogo:
 
 diretorias:
   kicker: 'The six Talent Areas'
-  instrucao: 'Click a Directorate to see what it develops.'
+  instrucao: 'Click an Area to see what it develops.'
   medidaComum: 'In all six, the student’s repertoire is measured by the mind map, before and after the Journey: variety, relevance, connections and detail, scored from 0 to 3.'
 
 antesDepois:
